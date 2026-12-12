@@ -147,7 +147,7 @@ function drawHK(){
 // 《空洞骑士：丝之歌》收藏数据
 // ============================================================
 const SS_WIKI='https://hkss.huijiwiki.com/wiki/';
-const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp',materium:'cylinder.png',bay:'mem_locket.png'};
+const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp',materium:'cylinder.png',bay:'mem_locket.png',runeharp:'cylinder.png',choral:'cylinder.png',bone:'cylinder.png',effigy:'cylinder.png',arcanegg:'ant_heart.png'};
 const SS_world=(scene,id='Collectable Item Pickup')=>({kind:'world',scene,id});
 const SS_generic=key=>({kind:'generic',key});
 const SS_quest=name=>({kind:'quest',name});
@@ -195,14 +195,39 @@ const SS_GROUPS=[
   ['海盗磁石', SS_generic('collectedPirateLodestone')],
   ['湾海带圣咏音筒', SS_generic('collectedBayKelpPsalmCylinder')],
   ['湾忆境纪念盒（购买）', SS_generic('PurchasedBayMemoryLocket')],
+ ]),
+ SS_mk('符文竖琴','符文竖琴','runeharp',[
+  ['织网所阿特拉 (Weave_08)', SS_relic('Weaver Record Weave_08')],
+  ['疾跑挑战 (Sprint Challenge)', SS_relic('Weaver Record Sprint_Challenge')],
+  ['指挥家 (Conductor)', SS_relic('Weaver Record Conductor')],
+ ]),
+ SS_mk('圣咏戒律','圣咏戒律','choral',[
+  ['白愈厅 · 尸骸 (Ward Corpse)', SS_relic('Seal Chit Ward Corpse')],
+  ['白愈厅 · 丝之虹吸 (Silk Siphon)', SS_relic('Seal Chit Silk Siphon')],
+  ['歌之壁龛 · 商人 (City Merchant)', SS_relic('Seal Chit City Merchant')],
+  ['骸底镇 (Aspid_01)', SS_relic('Seal Chit Aspid_01')],
+ ]),
+ SS_mk('骨刻','骨刻','bone',[
+  ['灰沼 · 水淹走廊', SS_relic('Bone Record Greymoor_flooded_corridor')],
+  ['荒原东部 (Bone_East_14)', SS_relic('Bone Record Bone_East_14')],
+  ['下层工坊 · 地图房', SS_relic('Bone Record Understore_Map_Room')],
+  ['幽光顶 (Wisp Top)', SS_relic('Bone Record Wisp Top')],
+ ]),
+ SS_mk('织者图腾','织者图腾','effigy',[
+  ['石板 · 底层 (Slab_Bottom)', SS_relic('Weaver Totem Slab_Bottom')],
+  ['骸底镇 · 上层房间', SS_relic('Weaver Totem Bonetown_upper_room')],
+  ['木角林 · 女巫', SS_relic('Weaver Totem Witch')],
+ ]),
+ SS_mk('古代之卵','古代之卵','arcanegg',[
+  ['深渊 · 中层 (Abyss Middle)', SS_relic('Ancient Egg Abyss Middle')],
  ])
 ];
 function ssFound(d, c){
   if (c.kind==='world') return d.flags.some(x=>x.SceneName===c.scene && x.ID===c.id && x.Value===true);
   if (c.kind==='generic') return d.pd[c.key]===true;
   if (c.kind==='quest') return (d.pd.QuestCompletionData?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCompleted===true);
-  if (c.kind==='materium') return (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true);
-  return (d.pd.Relics?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true);
+  if (c.kind==='materium') return (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && (x.Data?.HasSeenInRelicBoard===true || x.Data?.IsCollected===true));
+  return (d.pd.Relics?.savedData||[]).some(x=>x.Name===c.name && (x.Data?.IsDeposited===true || x.Data?.HasSeenInRelicBoard===true || x.Data?.IsCollected===true));
 }
 function ssRender(save){
   const pd = save.playerData, flags = save.sceneData?.persistentBools?.serializedList;

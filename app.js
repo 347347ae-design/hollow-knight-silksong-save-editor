@@ -147,7 +147,7 @@ function drawHK(){
 // 《空洞骑士：丝之歌》收藏数据
 // ============================================================
 const SS_WIKI='https://hkss.huijiwiki.com/wiki/';
-const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp',materium:'cylinder.png',bay:'mem_locket.png',runeharp:'cylinder.png',choral:'cylinder.png',bone:'cylinder.png',effigy:'cylinder.png',arcanegg:'ant_heart.png'};
+const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp',materium:'cylinder.png',bay:'mem_locket.png',runeharp:'cylinder.png',choral:'cylinder.png',bone:'cylinder.png',effigy:'cylinder.png',arcanegg:'ant_heart.png',egg:'ant_heart.png',misc:'mem_locket.png'};
 const SS_world=(scene,id='Collectable Item Pickup')=>({kind:'world',scene,id});
 const SS_generic=key=>({kind:'generic',key});
 const SS_quest=name=>({kind:'quest',name});
@@ -165,10 +165,10 @@ const SS_GROUPS=[
  SS_mk('灵丝轴碎片','灵丝轴碎片','spool',[
   ...SS_w(['Bone_11b','Bone_East_13','Greymoor_02','Peak_01','Weave_11'],'Silk Spool'),['钟心镇商店',SS_generic('PurchasedBelltownSpoolSegment')],['跳蚤商队：14 只跳蚤',SS_generic('MetCaravanTroupeLeaderGreymoor')],...SS_w(['Cog_07','Library_11b','Song_19_entrance','Under_10','Ward_01'],'Silk Spool'),['营救谢尔玛',SS_quest('Save Sherma')],...SS_w(['Dock_03c','Hang_03_top','Arborium_09'],'Silk Spool'),['格林德尔商店',SS_generic('purchasedGrindleSpoolPiece')],['商人飞地',SS_generic('MerchantEnclaveSpoolPiece')]]),
  SS_mk('忆境纪念盒','忆境纪念盒','locket',[
-  ['滚石任务',SS_quest('Rock Rollers')],...SS_w(['Bone_18','Crawl_09','Dock_13']),['朝圣者憩所商店',SS_generic('PurchasedPilgrimsRestMemoryLocket')],...SS_w(['Ant_20','Greymoor_16','Halfway_01']),['钟心镇商店',SS_generic('PurchasedBelltownMemoryLocket')],['珊瑚区域',SS_world('Coral_02','Collectable Item Pickup (1)')],...SS_w(['Slab_Cell_Quiet','Shadow_20']),['阴影区域尸袋',SS_world('Shadow_27','Sack Corpse Pickup')],...SS_w(['Coral_23','Under_08','Bellway_City','Library_08','Arborium_05','Bone_East_25','Belltown'])]),
+  ['滚石任务',SS_quest('Rock Rollers')],...SS_w(['Bone_18','Crawl_09','Dock_13']),['朝圣者憩所商店',SS_generic('PurchasedPilgrimsRestMemoryLocket')],...SS_w(['Ant_20','Greymoor_16','Halfway_01']),['钟心镇商店',SS_generic('PurchasedBelltownMemoryLocket')],['珊瑚区域',SS_world('Coral_02','Collectable Item Pickup (1)')],...SS_w(['Slab_Cell_Quiet','Shadow_20']),['阴影区域尸袋',SS_world('Shadow_27','Sack Corpse Pickup')],...SS_w(['Coral_23','Under_08','Bellway_City','Library_08','Arborium_05','Bone_East_25','Belltown']),['湾堡垒 (Bay_Fort_Sub)',SS_world('Bay_Fort_Sub','BayFortMemoryLocket')],['湾忆境纪念盒（购买）',SS_generic('PurchasedBayMemoryLocket')]]),
  SS_mk('制造金属','制造金属','metal',[
   ['骸底镇商店',SS_generic('PurchasedBonebottomToolMetal')],['髓骨洞窟',SS_world('Bone_07','Collectable Item Pickup - Tool Metal')],...SS_w(['Dock_03']),['珊瑚区域',SS_world('Coral_32','Collectable Item Pickup - Tool Metal')],['地下区域',SS_world('Under_19b','Collectable Item Pickup - Tool Metal')],['商人飞地',SS_generic('MerchantEnclaveToolMetal')],['幽光区域',SS_world('Wisp_05','Collectable Item Pickup - Tool Metal')],['水道区域',SS_world('Aqueduct_05','Collectable Item Pickup - Tool Metal')]]),
- SS_mk('圣咏音筒','圣咏音筒','cylinder',[...['Librarian Melody Cylinder','Psalm Cylinder Librarian','Psalm Cylinder Library Roof','Psalm Cylinder Grindle','Psalm Cylinder Ward','Psalm Cylinder Hang'].map(n=>['',SS_relic(n)])]),
+ SS_mk('圣咏音筒','圣咏音筒','cylinder',[...['Librarian Melody Cylinder','Psalm Cylinder Librarian','Psalm Cylinder Library Roof','Psalm Cylinder Grindle','Psalm Cylinder Ward','Psalm Cylinder Hang'].map(n=>['',SS_relic(n)]),['湾海带圣咏音筒',SS_generic('collectedBayKelpPsalmCylinder')]]),
  SS_mk('丝之心','丝之心','heart',[...['Memory_Silk_Heart_BellBeast','Memory_Silk_Heart_WardBoss','Memory_Silk_Heart_LaceTower'].map(n=>['',SS_world(n,'glow_rim_Remasker')])]),
  SS_mk('迷途跳蚤','迷途跳蚤','flea',SS_g(['SavedFlea_Bone_06','SavedFlea_Dock_16','SavedFlea_Bone_East_05','SavedFlea_Bone_East_17b','SavedFlea_Ant_03','SavedFlea_Greymoor_15b','SavedFlea_Greymoor_06','SavedFlea_Shellwood_03','SavedFlea_Bone_East_10_Church','SavedFlea_Coral_35','SavedFlea_Dust_12','SavedFlea_Dust_09','SavedFlea_Belltown_04','SavedFlea_Crawl_06','SavedFlea_Slab_Cell','SavedFlea_Shadow_28','SavedFlea_Dock_03d','SavedFlea_Under_23','SavedFlea_Shadow_10','SavedFlea_Song_14','SavedFlea_Coral_24','SavedFlea_Peak_05c','CaravanLechSaved','SavedFlea_Library_09','SavedFlea_Song_11','SavedFlea_Library_01','SavedFlea_Under_21','SavedFlea_Slab_06','tamedGiantFlea','MetTroupeHunterWild'])),
  SS_mk('苔莓','苔莓','berry',[
@@ -181,20 +181,18 @@ const SS_GROUPS=[
   ['忆境（纪念树林）',SS_world('Arborium_04','moss_berry_fruit')],
  ]),
  SS_mk('物质图鉴','物质图鉴','materium', MATERIUM_NAMES.map(n=>[MATERIUM_CN[n]||n, {kind:'materium', name:n}])),
- SS_mk('法罗姆湾 · DLC','法罗姆湾','bay',[
-  ['圣巢印章 · 湾宅邸地下室', {kind:'relic', name:'Seal Chit Bay Mansion Basement'}],
-  ['蛋 #1', SS_world('Bay_02','Collectable Item Pickup Egg')],
-  ['蛋 #2', SS_world('Bay_02','Collectable Item Pickup Egg (1)')],
-  ['蛋 #3', SS_world('Bay_02','Collectable Item Pickup Egg (2)')],
-  ['蛋 #4', SS_world('Bay_02','Collectable Item Pickup Egg (3)')],
-  ['蛋 #5', SS_world('Bay_02','Collectable Item Pickup Egg (4)')],
-  ['蛋 #6', SS_world('Bay_02','Collectable Item Pickup Egg (5)')],
-  ['忆境纪念盒 · 湾堡垒', SS_world('Bay_Fort_Sub','BayFortMemoryLocket')],
-  ['堡垒牢房钥匙', SS_generic('collectedFortCellKey')],
+ SS_mk('格鲁尔蛋','格鲁尔蛋','egg',[
+  ['湾 · 蛋 #1', SS_world('Bay_02','Collectable Item Pickup Egg')],
+  ['湾 · 蛋 #2', SS_world('Bay_02','Collectable Item Pickup Egg (1)')],
+  ['湾 · 蛋 #3', SS_world('Bay_02','Collectable Item Pickup Egg (2)')],
+  ['湾 · 蛋 #4', SS_world('Bay_02','Collectable Item Pickup Egg (3)')],
+  ['湾 · 蛋 #5', SS_world('Bay_02','Collectable Item Pickup Egg (4)')],
+  ['湾 · 蛋 #6', SS_world('Bay_02','Collectable Item Pickup Egg (5)')],
+ ]),
+ SS_mk('杂项收集品','杂项收集品','misc',[
+  ['堡垒牢房钥匙 (Bay Fort)', SS_generic('collectedFortCellKey')],
   ['巨型海鸥残骸', SS_generic('collectedGiantGullRemains')],
   ['海盗磁石', SS_generic('collectedPirateLodestone')],
-  ['湾海带圣咏音筒', SS_generic('collectedBayKelpPsalmCylinder')],
-  ['湾忆境纪念盒（购买）', SS_generic('PurchasedBayMemoryLocket')],
  ]),
  SS_mk('符文竖琴','符文竖琴','runeharp',[
   ['织网所阿特拉 (Weave_08)', SS_relic('Weaver Record Weave_08')],
@@ -206,6 +204,7 @@ const SS_GROUPS=[
   ['白愈厅 · 丝之虹吸 (Silk Siphon)', SS_relic('Seal Chit Silk Siphon')],
   ['歌之壁龛 · 商人 (City Merchant)', SS_relic('Seal Chit City Merchant')],
   ['骸底镇 (Aspid_01)', SS_relic('Seal Chit Aspid_01')],
+  ['湾宅邸地下室 (Bay Mansion)', SS_relic('Seal Chit Bay Mansion Basement')],
  ]),
  SS_mk('骨刻','骨刻','bone',[
   ['灰沼 · 水淹走廊', SS_relic('Bone Record Greymoor_flooded_corridor')],

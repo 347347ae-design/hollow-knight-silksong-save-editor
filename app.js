@@ -206,7 +206,7 @@ const SS_GROUPS=[
   ['骸底镇 (Aspid_01)', SS_relic('Seal Chit Aspid_01')],
   ['湾宅邸地下室 (Bay Mansion)', SS_relic('Seal Chit Bay Mansion Basement')],
  ]),
- SS_mk('骨刻','骨刻','bone',[
+ SS_mk('古卷轴','古卷轴','bone',[
   ['灰沼 · 水淹走廊', SS_relic('Bone Record Greymoor_flooded_corridor')],
   ['荒原东部 (Bone_East_14)', SS_relic('Bone Record Bone_East_14')],
   ['下层工坊 · 地图房', SS_relic('Bone Record Understore_Map_Room')],
@@ -225,7 +225,7 @@ function ssFound(d, c){
   if (c.kind==='world') return d.flags.some(x=>x.SceneName===c.scene && x.ID===c.id && x.Value===true);
   if (c.kind==='generic') return d.pd[c.key]===true;
   if (c.kind==='quest') return (d.pd.QuestCompletionData?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCompleted===true);
-  if (c.kind==='materium') return (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && (x.Data?.HasSeenInRelicBoard===true || x.Data?.IsCollected===true));
+  if (c.kind==='materium') return (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true);
   return (d.pd.Relics?.savedData||[]).some(x=>x.Name===c.name && (x.Data?.IsDeposited===true || x.Data?.HasSeenInRelicBoard===true || x.Data?.IsCollected===true));
 }
 function ssRender(save){

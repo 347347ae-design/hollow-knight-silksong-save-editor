@@ -224,6 +224,7 @@ const SS_GROUPS=[
   ['荒原东部 (Bone_East_14)', SS_relic('Bone Record Bone_East_14')],
   ['下层工坊 · 地图房', SS_relic('Bone Record Understore_Map_Room')],
   ['幽光顶 (Wisp Top)', SS_relic('Bone Record Wisp Top')],
+  ['湾古卷轴 (DLC)', {kind:'relicLike', terms:['Bone','Bay']}],
  ]),
  SS_mk('织者图腾','织者图腾','effigy',[
   ['石板 · 底层 (Slab_Bottom)', SS_relic('Weaver Totem Slab_Bottom')],
@@ -240,6 +241,7 @@ function ssFound(d, c){
   if (c.kind==='quest') return (d.pd.QuestCompletionData?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCompleted===true);
   if (c.kind==='materium') return (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true);
   if (c.kind==='memento') return (d.pd.MementosDeposited?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsDeposited===true) || (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true) || (d.pd.Collectables?.savedData||[]).some(x=>x.Name===c.name && ((x.Data?.Amount||0)>0));
+  if (c.kind==='relicLike') return (d.pd.Relics?.savedData||[]).some(x=>c.terms.every(t=>x.Name.toLowerCase().includes(t.toLowerCase())));
   return (d.pd.Relics?.savedData||[]).some(x=>x.Name===c.name && (x.Data?.IsDeposited===true || x.Data?.HasSeenInRelicBoard===true || x.Data?.IsCollected===true));
 }
 function ssRender(save){

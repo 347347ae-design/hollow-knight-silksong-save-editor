@@ -147,7 +147,7 @@ function drawHK(){
 // 《空洞骑士：丝之歌》收藏数据
 // ============================================================
 const SS_WIKI='https://hkss.huijiwiki.com/wiki/';
-const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp'};
+const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp',materium:'cylinder.png',bay:'mem_locket.png'};
 const SS_world=(scene,id='Collectable Item Pickup')=>({kind:'world',scene,id});
 const SS_generic=key=>({kind:'generic',key});
 const SS_quest=name=>({kind:'quest',name});
@@ -156,6 +156,9 @@ const SS_pretty=s=>s.replaceAll('_',' ').replace(/([a-z])([A-Z])/g,'$1 $2');
 const SS_mk=(title,wiki,id,rows)=>({title,wiki,id,items:rows.map((x,i)=>({name:`${title} #${i+1}`,where:x[0]||SS_pretty(x[1].scene||x[1].key||x[1].name),check:x[1]}))});
 const SS_g=keys=>keys.map(k=>['',SS_generic(k)]);
 const SS_w=(rows,id)=>rows.map(s=>['',SS_world(s,id)]);
+// DLC「哀伤之海 / 法罗姆湾」——物质图鉴 43 项，按 MateriumCollected[].IsCollected 判定
+const MATERIUM_NAMES=['Silk','Shell Shard','Rosary Small','Rosary Mid','Pilgrim Rag','Mossberry Stew','Mossberry','Rosary Big','Rock Roller Item','Beastfly Remains','Crow Feathers','Vintage Nectar','Pickled Roach Egg','Crustnut','Song Pilgrim Cloak','Courier Supplies Gourmand','Lifeblood','Skull King Fragment','Tool Metal','Silver Bellclapper','Pale Oil','Common Spine','Roach Corpse Item','Shell Flower','Courier Supplies Generic','Enemy Morsel Seared','Enemy Morsel Shredded','Enemy Morsel Speared','Courier Supplies Slave','Courier Supplies Mask Maker','Broodmother Remains','Snare Soul Churchkeeper','Snare Soul Bell Hermit','Extractor Machine Pins','Snare Soul Swamp Bug','Magnetite','Flower Heart','Coral Heart','Hunter Heart','Voltstone','Smeltstone','Clover Heart','Plasmium Blood'];
+const MATERIUM_CN={'Silk':'丝线','Shell Shard':'甲壳碎片','Rosary Small':'念珠（小）','Rosary Mid':'念珠（中）','Pilgrim Rag':'朝圣者破布','Mossberry Stew':'苔莓炖菜','Mossberry':'苔莓','Rosary Big':'念珠（大）','Rock Roller Item':'滚石物品','Beastfly Remains':'兽蝇残骸','Crow Feathers':'乌鸦羽毛','Vintage Nectar':'陈年花蜜','Pickled Roach Egg':'腌蟑螂蛋','Crustnut':'甲壳坚果','Song Pilgrim Cloak':'圣咏朝圣斗篷','Courier Supplies Gourmand':'美食家快递补给','Lifeblood':'生命之血','Skull King Fragment':'骷髅王碎片','Tool Metal':'工具金属','Silver Bellclapper':'银铃舌','Pale Oil':'苍白之油','Common Spine':'普通棘刺','Roach Corpse Item':'蟑螂尸体物品','Shell Flower':'甲壳花','Courier Supplies Generic':'快递补给','Enemy Morsel Seared':'炙烤敌肉','Enemy Morsel Shredded':'撕碎敌肉','Enemy Morsel Speared':'穿刺敌肉','Courier Supplies Slave':'奴隶快递补给','Courier Supplies Mask Maker':'面具匠快递补给','Broodmother Remains':'母巢残骸','Snare Soul Churchkeeper':'捕魂·教堂守望者','Snare Soul Bell Hermit':'捕魂·钟之隐士','Extractor Machine Pins':'萃取机钉','Snare Soul Swamp Bug':'捕魂·沼泽虫','Magnetite':'磁石','Flower Heart':'花之心','Coral Heart':'珊瑚之心','Hunter Heart':'猎人之心','Voltstone':'雷电石','Smeltstone':'熔炼石','Clover Heart':'三叶草之心','Plasmium Blood':'等离子之血'};
 const SS_GROUPS=[
  SS_mk('面具碎片','面具碎片','mask',[
   ['',SS_generic('PurchasedBonebottomHeartPiece')],...SS_w(['Crawl_02','Bone_East_20','Shellwood_14','Dock_08','Weave_05b'],'Heart Piece'),['兽蝇狩猎任务',SS_quest('Beastfly Hunt')],...SS_w(['Song_09','Library_05','Shadow_13'],'Heart Piece'),['遗骨巢穴东部熔岩挑战',SS_world('Bone_East_LavaChallenge','Heart Piece (1)')],...SS_w(['Slab_17','Peak_04c','Wisp_07'],'Heart Piece'),['商人飞地',SS_generic('MerchantEnclaveShellFragment')],...SS_w(['Coral_19b'],'Heart Piece'),['疾跑大师竞速',SS_quest('Sprintmaster Race')],['蚂蚁捕手任务',SS_quest('Ant Trapper')],['摧毁丝线核心',SS_quest('Destroy Thread Cores')],...SS_w(['Peak_06'],'Heart Piece')]),
@@ -176,12 +179,29 @@ const SS_GROUPS=[
   ['苔藓洞窟 (5/5)',SS_generic('bonegraveAspidBerryCollected')],
   ['织网所阿特拉',SS_world('Weave_03','moss_berry_fruit')],
   ['忆境（纪念树林）',SS_world('Arborium_04','moss_berry_fruit')],
+ ]),
+ SS_mk('物质图鉴','物质图鉴','materium', MATERIUM_NAMES.map(n=>[MATERIUM_CN[n]||n, {kind:'materium', name:n}])),
+ SS_mk('法罗姆湾 · DLC','法罗姆湾','bay',[
+  ['圣巢印章 · 湾宅邸地下室', {kind:'relic', name:'Seal Chit Bay Mansion Basement'}],
+  ['蛋 #1', SS_world('Bay_02','Collectable Item Pickup Egg')],
+  ['蛋 #2', SS_world('Bay_02','Collectable Item Pickup Egg (1)')],
+  ['蛋 #3', SS_world('Bay_02','Collectable Item Pickup Egg (2)')],
+  ['蛋 #4', SS_world('Bay_02','Collectable Item Pickup Egg (3)')],
+  ['蛋 #5', SS_world('Bay_02','Collectable Item Pickup Egg (4)')],
+  ['蛋 #6', SS_world('Bay_02','Collectable Item Pickup Egg (5)')],
+  ['忆境纪念盒 · 湾堡垒', SS_world('Bay_Fort_Sub','BayFortMemoryLocket')],
+  ['堡垒牢房钥匙', SS_generic('collectedFortCellKey')],
+  ['巨型海鸥残骸', SS_generic('collectedGiantGullRemains')],
+  ['海盗磁石', SS_generic('collectedPirateLodestone')],
+  ['湾海带圣咏音筒', SS_generic('collectedBayKelpPsalmCylinder')],
+  ['湾忆境纪念盒（购买）', SS_generic('PurchasedBayMemoryLocket')],
  ])
 ];
 function ssFound(d, c){
   if (c.kind==='world') return d.flags.some(x=>x.SceneName===c.scene && x.ID===c.id && x.Value===true);
   if (c.kind==='generic') return d.pd[c.key]===true;
   if (c.kind==='quest') return (d.pd.QuestCompletionData?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCompleted===true);
+  if (c.kind==='materium') return (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true);
   return (d.pd.Relics?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true);
 }
 function ssRender(save){

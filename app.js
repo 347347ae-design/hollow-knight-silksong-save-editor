@@ -147,7 +147,7 @@ function drawHK(){
 // 《空洞骑士：丝之歌》收藏数据
 // ============================================================
 const SS_WIKI='https://hkss.huijiwiki.com/wiki/';
-const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp',materium:'cylinder.png',bay:'mem_locket.png',runeharp:'cylinder.png',choral:'cylinder.png',bone:'cylinder.png',effigy:'cylinder.png',arcanegg:'ant_heart.png',egg:'ant_heart.png',misc:'mem_locket.png'};
+const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp',materium:'cylinder.png',bay:'mem_locket.png',runeharp:'cylinder.png',choral:'cylinder.png',bone:'cylinder.png',effigy:'cylinder.png',arcanegg:'ant_heart.png',egg:'ant_heart.png',misc:'mem_locket.png',memento:'mem_locket.png'};
 const SS_world=(scene,id='Collectable Item Pickup')=>({kind:'world',scene,id});
 const SS_generic=key=>({kind:'generic',key});
 const SS_quest=name=>({kind:'quest',name});
@@ -180,7 +180,20 @@ const SS_GROUPS=[
   ['织网所阿特拉',SS_world('Weave_03','moss_berry_fruit')],
   ['忆境（纪念树林）',SS_world('Arborium_04','moss_berry_fruit')],
  ]),
- SS_mk('物质图鉴','物质图鉴','materium', MATERIUM_NAMES.map(n=>[MATERIUM_CN[n]||n, {kind:'materium', name:n}])),
+ SS_mk('物质库 · 材料','物质库','materium', MATERIUM_NAMES.map(n=>[MATERIUM_CN[n]||n, {kind:'materium', name:n}])),
+ SS_mk('忆痕','忆痕','memento',[
+  ['猎人的忆痕 (Hunter)', {kind:'memento', name:'Hunter Memento'}],
+  ['灰色的忆痕 (Grey)', {kind:'memento', name:'Grey Memento'}],
+  ['守卫者的忆痕 (Seth)', {kind:'memento', name:'Memento Seth'}],
+  ['疾跑大师的忆痕', {kind:'memento', name:'Sprintmaster Memento'}],
+  ['乌鸦的忆痕 (Craw)', {kind:'memento', name:'Crowman Memento'}],
+  ['英雄的忆痕 (Garmond)', {kind:'memento', name:'Memento Garmond'}],
+  ['地表的忆痕 (Surface)', {kind:'memento', name:'Memento Surface'}],
+  ['花粉之心 (Pollen Heart)', {kind:'memento', name:'Flower Heart'}],
+  ['珊瑚之心 (Encrusted Heart)', {kind:'memento', name:'Coral Heart'}],
+  ['猎人之心 (Hunter Heart)', {kind:'memento', name:'Hunter Heart'}],
+  ['三叶草之心 (Conjoined Heart)', {kind:'memento', name:'Clover Heart'}],
+ ]),
  SS_mk('格鲁尔蛋','格鲁尔蛋','egg',[
   ['湾 · 蛋 #1', SS_world('Bay_02','Collectable Item Pickup Egg')],
   ['湾 · 蛋 #2', SS_world('Bay_02','Collectable Item Pickup Egg (1)')],
@@ -226,6 +239,7 @@ function ssFound(d, c){
   if (c.kind==='generic') return d.pd[c.key]===true;
   if (c.kind==='quest') return (d.pd.QuestCompletionData?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCompleted===true);
   if (c.kind==='materium') return (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true);
+  if (c.kind==='memento') return (d.pd.MementosDeposited?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsDeposited===true) || (d.pd.MateriumCollected?.savedData||[]).some(x=>x.Name===c.name && x.Data?.IsCollected===true) || (d.pd.Collectables?.savedData||[]).some(x=>x.Name===c.name && ((x.Data?.Amount||0)>0));
   return (d.pd.Relics?.savedData||[]).some(x=>x.Name===c.name && (x.Data?.IsDeposited===true || x.Data?.HasSeenInRelicBoard===true || x.Data?.IsCollected===true));
 }
 function ssRender(save){

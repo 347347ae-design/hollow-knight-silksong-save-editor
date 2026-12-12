@@ -147,7 +147,7 @@ function drawHK(){
 // 《空洞骑士：丝之歌》收藏数据
 // ============================================================
 const SS_WIKI='https://hkss.huijiwiki.com/wiki/';
-const SS_ICONS={mask:'mask_shard.png',spool:'spool_fragment.png',locket:'mem_locket.png',flea:'flea_icon.png',metal:'craftmetal.png',cylinder:'cylinder.png',heart:'ant_heart.png',berry:'mossberry.webp',materium:'cylinder.png',bay:'mem_locket.png',runeharp:'cylinder.png',choral:'cylinder.png',bone:'cylinder.png',effigy:'cylinder.png',arcanegg:'ant_heart.png',egg:'ant_heart.png',misc:'mem_locket.png',memento:'mem_locket.png'};
+const SS_ICONS={mask:'tr-mask.png',spool:'tr-spool.png',locket:'tr-locket.png',flea:'tr-flea.png',metal:'tr-metal.png',cylinder:'tr-psalm.png',heart:'tr-heart.png',berry:'mossberry.webp',materium:'tr-metal.png',bay:'tr-locket.png',runeharp:'tr-runeharp.png',choral:'tr-choral.png',bone:'tr-bone.png',effigy:'tr-effigy.png',arcanegg:'tr-arcanegg.png',egg:'tr-arcanegg.png',misc:'tr-metal.png',memento:'tr-memento.png'};
 const SS_world=(scene,id='Collectable Item Pickup')=>({kind:'world',scene,id});
 const SS_generic=key=>({kind:'generic',key});
 const SS_quest=name=>({kind:'quest',name});

@@ -180,7 +180,6 @@ const SS_GROUPS=[
   ['织网所阿特拉',SS_world('Weave_03','moss_berry_fruit')],
   ['忆境（纪念树林）',SS_world('Arborium_04','moss_berry_fruit')],
  ]),
- SS_mk('物质库 · 材料','物质库','materium', MATERIUM_NAMES.map(n=>[MATERIUM_CN[n]||n, {kind:'materium', name:n}])),
  SS_mk('忆痕','忆痕','memento',[
   ['猎人的忆痕 (Hunter)', {kind:'memento', name:'Hunter Memento'}],
   ['灰色的忆痕 (Grey)', {kind:'memento', name:'Grey Memento'}],
